@@ -80,6 +80,9 @@ platform :android do
 
         upload_to_play_store(
             track: "production",
+            # Compare local images/screenshots against Play by sha256 and upload only changed ones
+            # (default clears and re-uploads every image on each deploy).
+            sync_image_upload: true,
             aab: "#{REPO_ROOT}/app/build/outputs/bundle/release/app-release.aab"
         )
     end

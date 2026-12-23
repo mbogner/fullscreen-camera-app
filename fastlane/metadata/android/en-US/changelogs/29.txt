@@ -1,0 +1,6 @@
+# v1.8.1:
+
+- improve memory footprint
+- upgrade agp
+
+-------------------

@@ -1,3 +1,10 @@
+# v1.8.1:
+
+- improve memory footprint
+- upgrade agp
+
+-------------------
+
 # v1.8.0:
 
 - keep screen on in camera mode
