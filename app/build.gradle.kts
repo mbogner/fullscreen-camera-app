@@ -51,7 +51,6 @@ android {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
@@ -59,24 +58,26 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.graphics)
-    implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
     implementation(libs.navigation3.runtime)
     implementation(libs.navigation3.ui)
     implementation(libs.camera.camera2)
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.compose)
-    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.serialization.core)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.serialization.json)
     androidTestImplementation(libs.androidx.junit)
     // Not used directly: pins the version compose-ui-test pulls in. Older Espresso reflects on
     // InputManager.getInstance(), which no longer exists on API 36+ and breaks every UI test.
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.androidx.test.rules)
+    // Not a duplicate despite the IDE warning: androidTest configurations don't inherit the
+    // `implementation` BOM, and without it compose-ui-test-junit4 has no version and fails to resolve.
+    @Suppress("AvoidDuplicateDependencies")
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)
     androidTestImplementation(libs.screengrab)
     androidTestImplementation(libs.uiautomator)
-    debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 }
